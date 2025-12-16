@@ -1,61 +1,53 @@
 <!doctype html>
 <html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
 
-  </head>
-  <body class="bg-gray-100 dark:bg-gray-800  h-screen w-screen flex items-center justify-center">
-  <form 
-  action="/user/login"
-  method="post"
-  class="w-90"
->
-  <div>
-    <label for="username" class="block mb-2.5 text-sm font-medium text-heading">
-      Username
-    </label>
-    <input
-      type="text"
-      id="username"
-      name="username"
-      class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base block w-full px-3 py-2.5"
-      placeholder="username"
-      required
-    />
-  </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
 
-  
+</head>
 
-  <div class="mb-6">
-    <label for="password" class="block mb-2.5 text-sm font-medium text-heading">
-      Password
-    </label>
-    <input
-      type="password"
-      id="password"
-      name="password"
-      class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base block w-full px-3 py-2.5"
-      placeholder="•••••••••"
-      required
-    />
-  </div>
-
-  <button
-    type="submit"
-    class="text-white bg-red-800 font-medium rounded-base text-sm px-4 py-2.5"
-  >
-    Submit
-  </button>
-</form>
-    
+<body class="bg-gray-100 dark:bg-gray-800  h-screen w-screen flex items-center justify-center">
+  <form action="/user/login" method="post" class="w-90">
+    <% if (typeof message !=='undefined' && message) { %>
+      <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
+        <span class="font-medium">Error!</span>
+        <%= message %>
+      </div>
+      <% } %>
+        <div>
+          <label for="username" class="block mb-2.5 text-sm font-medium text-heading">
+            Username
+          </label>
+          <input type="text" id="username" name="username"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base block w-full px-3 py-2.5"
+            placeholder="username" required />
+        </div>
 
 
-    
+
+        <div class="mb-6">
+          <label for="password" class="block mb-2.5 text-sm font-medium text-heading">
+            Password
+          </label>
+          <input type="password" id="password" name="password"
+            class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base block w-full px-3 py-2.5"
+            placeholder="•••••••••" required />
+        </div>
+
+        <button type="submit" class="text-white bg-red-800 font-medium rounded-base text-sm px-4 py-2.5">
+          Submit
+        </button>
+  </form>
 
 
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
-  </body>
+
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+</body>
+
 </html>
